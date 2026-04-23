@@ -1,0 +1,12 @@
+FROM python:3.13-bookworm AS builder
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --prefix=/install -r requirements.txt
+
+FROM python:3.13-slim-bookworm
+COPY --from=builder /install /usr/local
+WORKDIR /app
+COPY . .
+
+CMD ["python", "main.py"]
